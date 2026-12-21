@@ -1,0 +1,89 @@
+---
+import Paper from '../layouts/Paper.astro';
+import { publicaciones } from '../publicaciones';
+// Sin teléfono ni dirección a propósito: esta página es pública.
+---
+<Paper titulo="CV">
+  <h1>Hammad Bellachhab</h1>
+  <p class="centrado">Madrid · <a href="mailto:hammad.bellachhab@alumnos.upm.es">hammad.bellachhab@alumnos.upm.es</a><br />
+    <a href="https://www.linkedin.com/in/hammad-bellachhab">linkedin.com/in/hammad-bellachhab</a> · <a href="https://github.com/Hammad-Bellachhab">github.com/Hammad-Bellachhab</a></p>
+  <p class="centrado no-imprimir"><button onclick="print()">Imprimir o guardar en PDF</button></p>
+  <div class="cv">
+    <section>
+      <h2>Educación</h2>
+      <dl>
+        <dt>Actualidad – 2029</dt>
+        <dd>
+          <b>Grado en Ingeniería y Sistemas de Datos</b><br />Universidad Politécnica de Madrid (ETSIT)
+          <p>Programación en Python, álgebra y cálculo aplicado, modelos matemáticos y optimización, adquisición y tratamiento de datos, bases de datos (SQL, PostgreSQL, NoSQL).</p>
+        </dd>
+        <dt>2023 – 2025</dt>
+        <dd><b>Bachillerato Científico, Física y Dibujo Técnico</b><br />Colegio Español de Rabat, Marruecos</dd>
+      </dl>
+    </section>
+    <section>
+      <h2>Experiencia</h2>
+      <dl>
+        <dt>Sept. 2026 – Actualidad</dt>
+        <dd>
+          <b>Investigador de grado, IA y datos abiertos</b><br />GING, Grupo de Investigación de Internet de Nueva Generación, ETSIT-UPM
+          <ul>
+            <li>Generalicé el perfil de metadatos HealthDCAT-AP a DCAT-AP en un pipeline Python que procesa CSV, JSON, XML, Excel y Parquet, y audité el esquema propiedad a propiedad contra la especificación.</li>
+            <li>Reescribí el emparejador de vocabularios controlados con las listas de autoridad genéricas de DCAT-AP, en lugar de las sanitarias.</li>
+            <li>Actualicé la suite de tests con pytest para los cinco formatos.</li>
+            <li>Documenté la migración completa (pandas, Google Gemini, LanceDB, Sentence-Transformers).</li>
+          </ul>
+        </dd>
+        <dt>Jul. – Sept. 2026</dt>
+        <dd>
+          <b>Automations and AI Engineer Intern</b><br />TaxDown
+          <ul>
+            <li>Lideré el diseño y la construcción de un sistema que cualifica candidatos a un régimen fiscal especial mediante una conversación automatizada, valida su documentación y genera los documentos de cumplimiento, con monitorización de errores y pruebas automatizadas.</li>
+            <li>Diseñé y mantuve sistemas de datos internos para el trabajo diario.</li>
+            <li>Construí automatizaciones para reducir el trabajo manual y repetitivo.</li>
+          </ul>
+        </dd>
+      </dl>
+    </section>
+    <section>
+      <h2>Publicaciones</h2>
+      <dl>
+        {publicaciones.map((p) => <><dt>2026</dt><dd><a href={p.pdfs[0][1]} lang={p.lang}>{p.titulo}</a><br />{p.autores}. {p.estado}.</dd></>)}
+      </dl>
+    </section>
+    <section>
+      <h2>Proyectos y liderazgo</h2>
+      <dl>
+        <dt>Ene. 2026 – Actualidad</dt>
+        <dd>
+          <b>Presidente de TelecoEmprende (curso 2026–2027)</b><br />ETSIT, Universidad Politécnica de Madrid
+          <ul>
+            <li>Miembro activo desde el relanzamiento del club.</li>
+            <li>Co-organicé charlas con profesionales de TaxDown, JME Ventures y AMD: ponentes, logística y promoción.</li>
+            <li>Lideré el rebranding y el relanzamiento en Instagram y LinkedIn, y representé al club en ActuaUPM.</li>
+          </ul>
+        </dd>
+        <dt>2024 y 2025</dt>
+        <dd><b>CERMUN, Modelo de Naciones Unidas</b><br />Colegio Español de Rabat. Del equipo de logística a Jefe de Logística en la segunda edición.</dd>
+      </dl>
+    </section>
+    <section>
+      <h2>Voluntariado</h2>
+      <dl>
+        <dt>Sept. 2023 – Sept. 2024</dt>
+        <dd><b>CIAT y CNMH, Marruecos</b><br />Una semana en cada centro, apoyando programas de reinserción laboral y de atención a la discapacidad.</dd>
+      </dl>
+    </section>
+    <section>
+      <h2>Información adicional</h2>
+      <dl>
+        <dt>Idiomas</dt>
+        <dd>Árabe y español (nativo), inglés (C1 certificado), francés (profesional).</dd>
+        <dt>Técnicas</dt>
+        <dd>Python. SQL, PostgreSQL y NoSQL. Agentes de IA con Claude Code, Codex y Cowork. Integración de LLM (Google Gemini) y recuperación semántica (Sentence-Transformers, bases de datos vectoriales).</dd>
+        <dt>Intereses</dt>
+        <dd>Rendimiento deportivo, entrenamiento híbrido y mejora continua. Proyectos personales y el desarrollo de una startup.</dd>
+      </dl>
+    </section>
+  </div>
+</Paper>

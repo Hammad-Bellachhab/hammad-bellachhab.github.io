@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import { proyectos } from '../proyectos';
+const { nivel: H = 'h2' } = Astro.props;
+---
+{proyectos.map((p) => (
+  <article class="proyecto">
+    <H>{p.titulo}</H>
+    <p class="meta">{p.contexto}</p>
+    <p>{p.texto}</p>
+    {p.img && (
+      <figure>
+        <Image src={p.img} alt={`${p.titulo}: ${p.pie}`} />
+        <figcaption><b>Figura.</b> {p.pie}</figcaption>
+      </figure>
+    )}
+    <p class="enlaces">{p.enlaces.map(([t, u]) => <a href={u} aria-label={`${t} de ${p.titulo}`}>{t}</a>)}</p>
+  </article>
+))}

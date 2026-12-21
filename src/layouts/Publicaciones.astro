@@ -1,0 +1,16 @@
+---
+import { Image } from 'astro:assets';
+import { publicaciones } from '../publicaciones';
+const { nivel: H = 'h2' } = Astro.props;
+---
+{publicaciones.map((p) => (
+  <article class="publicacion">
+    <Image src={p.img} alt="" width={240} />
+    <div>
+      <H lang={p.lang}>{p.titulo}</H>
+      <p>{p.autores}<br /><span class="meta">{p.estado}</span></p>
+      <p>{p.resumen}</p>
+      <p class="enlaces">{p.pdfs.map(([t, u]) => <a href={u} aria-label={`${t}: ${p.titulo}`}>{t}</a>)}</p>
+    </div>
+  </article>
+))}

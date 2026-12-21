@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import Paper from '../layouts/Paper.astro';
+import Publicaciones from '../layouts/Publicaciones.astro';
+import Proyectos from '../layouts/Proyectos.astro';
+import Escritos from '../layouts/Escritos.astro';
+import foto from '../img/hammad.jpg';
+---
+<Paper>
+  <header class="portada">
+    <Image class="foto" src={foto} alt="Hammad Bellachhab sonriendo, con gafas y traje azul" width={460} loading="eager" />
+    <h1>Hammad Bellachhab</h1>
+    <p>Escuela Técnica Superior de Ingenieros de Telecomunicación<br />Universidad Politécnica de Madrid</p>
+  </header>
+  <section class="abstract">
+    <h2>Resumen</h2>
+    <p>Estudio ingeniería de datos en la ETSIT, en Madrid. Me interesan los datos, el aprendizaje automático y las finanzas. Aquí reúno mis proyectos, mis publicaciones y lo que voy escribiendo.</p>
+  </section>
+  <div class="numerado">
+    <section><h2>Publicaciones</h2><Publicaciones nivel="h3" /></section>
+    <section><h2>Proyectos</h2><Proyectos nivel="h3" /></section>
+    <section><h2>Escritos</h2><Escritos max={3} /></section>
+  </div>
+</Paper>

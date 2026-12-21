@@ -1,0 +1,15 @@
+---
+import { escritos, fecha } from '../escritos';
+const { max } = Astro.props;
+const lista = (await escritos()).slice(0, max);
+---
+{lista.length === 0 && <p>Todavía no hay nada publicado.</p>}
+<ul class="lista">
+  {lista.map(({ id, data }) => (
+    <li>
+      <a href={`/escritos/${id}`}>{data.titulo}</a>{data.borrador && ' (borrador)'}
+      <span class="meta">{fecha(data.fecha)}</span>
+      <p>{data.resumen}</p>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,17 @@
+---
+import { render } from 'astro:content';
+import Paper from '../../layouts/Paper.astro';
+import { escritos, fecha } from '../../escritos';
+
+export const getStaticPaths = async () =>
+  (await escritos()).map((e) => ({ params: { id: e.id }, props: { e } }));
+
+const { e } = Astro.props;
+const { Content } = await render(e);
+---
+<Paper titulo={e.data.titulo} descripcion={e.data.resumen}>
+  <h1>{e.data.titulo}</h1>
+  <p class="centrado">Hammad Bellachhab<br />{fecha(e.data.fecha)}{e.data.borrador && ' (borrador)'}</p>
+  <section class="abstract"><h2>Resumen</h2><p>{e.data.resumen}</p></section>
+  <div class="numerado texto"><Content /></div>
+</Paper>

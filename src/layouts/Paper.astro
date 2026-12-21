@@ -1,0 +1,29 @@
+---
+import '../paper.css';
+const { titulo, descripcion = 'Web personal de Hammad Bellachhab, estudiante de ingeniería de datos en la ETSIT-UPM.' } = Astro.props;
+const nav = [['/', 'Inicio'], ['/cv', 'CV'], ['/publicaciones', 'Publicaciones'], ['/proyectos', 'Proyectos'], ['/escritos', 'Escritos']];
+const ruta = Astro.url.pathname.replace(/(.)\/$/, '$1');
+const activa = (h: string) => h === ruta ? 'page' : h !== '/' && ruta.startsWith(h + '/') ? 'true' : undefined;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo ? `${titulo} · Hammad Bellachhab` : 'Hammad Bellachhab'}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <nav aria-label="Principal">
+      {nav.map(([h, t]) => <a href={h} aria-current={activa(h)}>{t}</a>)}
+    </nav>
+    <main id="contenido"><slot /></main>
+    <footer>
+      <a href="mailto:hammad.bellachhab@alumnos.upm.es">Correo</a>
+      <a href="https://github.com/Hammad-Bellachhab">GitHub</a>
+      <a href="https://www.linkedin.com/in/hammad-bellachhab">LinkedIn</a>
+    </footer>
+  </body>
+</html>
