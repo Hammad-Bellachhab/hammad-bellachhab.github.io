@@ -1,6 +1,5 @@
 import muscle from './img/best-tool-and-muscle-draft.png';
 import dcat from './img/dcat-ap-metadata.png';
-import incorrelacion from './img/incorrelacion-no-es-independencia.png';
 
 // Los PDF están en public/publicaciones/. La más reciente, primero.
 export const publicaciones = [
@@ -12,14 +11,6 @@ export const publicaciones = [
     resumen: 'Ensayo sobre la IA y el esfuerzo de pensar: es un gran avance para aprender, pero tener la respuesta tan a mano puede quitarnos las ganas de esforzarnos.',
     img: muscle,
     pdfs: [['PDF (inglés)', '/publicaciones/best-tool-and-muscle-draft.pdf']],
-  },
-  {
-    titulo: 'Incorrelación no es independencia: dependencia no lineal en los rendimientos de índices bursátiles',
-    autores: 'Hammad Bellachhab y David García De Simone',
-    estado: 'Diciembre de 2026',
-    resumen: 'Once años de datos diarios del S&P 500 y el IBEX 35. La dependencia que domina no está en los rendimientos, sino en su volatilidad.',
-    img: incorrelacion,
-    pdfs: [['PDF (español)', '/publicaciones/incorrelacion-no-es-independencia.pdf'], ['PDF (inglés)', '/publicaciones/uncorrelated-is-not-independent.pdf']],
   },
   {
     titulo: 'DCAT-AP 3.0 metadata from the data file itself',
